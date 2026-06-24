@@ -14,7 +14,7 @@ Red points represent portfolios with superior risk‑adjusted performance.
 The upper boundary forms the efficient frontier, showing the most efficient portfolios.
  
 Insight:
-Together, these results validate the effectiveness of diversification and optimization:
+Together, these results validate the effectiveness of diversification and optimization.
 The efficient frontier highlights theoretical efficiency.
 The performance chart confirms practical success.
 The optimal portfolio achieves strong growth with balanced risk.
