@@ -18,3 +18,7 @@ Together, these results validate the effectiveness of diversification and optimi
 The efficient frontier highlights theoretical efficiency.
 The performance chart confirms practical success.
 The optimal portfolio achieves strong growth with balanced risk.
+</>Markdown
+![Efficient Frontier](efficient_frontier.png)
+
+![Portfolio Performance](optimal_portfolio_performance.png)
