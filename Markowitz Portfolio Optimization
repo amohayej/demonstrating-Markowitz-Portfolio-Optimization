@@ -1,0 +1,56 @@
+
+library(quantmod)
+library(PerformanceAnalytics)
+library(ggplot2)
+
+
+tickers <- c("AAPL", "MSFT", "GOOGL", "AMZN", "TSLA")
+
+getSymbols(tickers, src = "yahoo", from = "2020-01-01", to = "2026-01-01")
+
+prices <- merge(Ad(AAPL), Ad(MSFT), Ad(GOOGL), Ad(AMZN), Ad(TSLA))
+colnames(prices) <- tickers
+
+returns <- na.omit(Return.calculate(prices))
+
+mean_returns <- colMeans(returns)
+cov_matrix <- cov(returns)
+
+
+set.seed(123)
+
+num_portfolios <- 5000
+results <- matrix(nrow = num_portfolios, ncol = 3)
+weights_list <- list()
+
+for (i in 1:num_portfolios) {
+  
+  weights <- runif(length(tickers))
+  weights <- weights / sum(weights)
+  
+  port_return <- sum(weights * mean_returns)
+  port_risk <- sqrt(t(weights) %*% cov_matrix %*% weights)
+  sharpe <- port_return / port_risk
+  
+  results[i, ] <- c(port_return, port_risk, sharpe)
+  weights_list[[i]] <- weights
+}
+
+results <- as.data.frame(results)
+colnames(results) <- c("Return", "Risk", "Sharpe")
+
+max_sharpe_index <- which.max(results$Sharpe)
+optimal_weights <- weights_list[[max_sharpe_index]]
+
+optimal_weights
+
+ggplot(results, aes(x = Risk, y = Return, color = Sharpe)) +
+  geom_point(alpha = 0.5) +
+  scale_color_gradient(low = "blue", high = "red") +
+  ggtitle("Efficient Frontier - Markowitz Optimization") +
+  theme_minimal()
+
+optimal_portfolio <- Return.portfolio(returns, weights = optimal_weights)
+
+charts.PerformanceSummary(optimal_portfolio)
+
